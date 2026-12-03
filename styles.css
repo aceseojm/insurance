@@ -1268,14 +1268,14 @@ body::before {
 .process-split {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+  grid-template-columns: 1fr;
   align-items: stretch;
   width: min(100vw - 48px, 1880px);
-  min-height: 0;
+  min-height: 680px;
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
   overflow: hidden;
-  padding: 0 0 84px;
+  padding: 0;
   border-radius: 36px;
   background:
     linear-gradient(180deg, rgba(249, 251, 255, 0.98), rgba(236, 242, 255, 0.94)),
@@ -1292,23 +1292,31 @@ body::before {
 }
 
 .process-column {
+  grid-area: 1 / 1;
   position: relative;
   z-index: 2;
-  width: auto;
+  width: min(720px, 58vw);
   display: grid;
-  align-content: start;
-  gap: 28px;
-  padding: 72px 0 0 clamp(40px, 5vw, 98px);
+  align-content: center;
+  gap: 20px;
+  padding: 52px 0 52px clamp(40px, 5vw, 98px);
   margin-left: 0;
 }
 
 .process-figure {
+  grid-area: 1 / 1;
   position: relative;
-  min-height: 760px;
-  border-radius: 0 36px 36px 0;
+  min-height: 680px;
+  border-radius: 36px;
   border: 0;
   background-image:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%),
+    linear-gradient(
+      90deg,
+      rgba(245, 249, 255, 0.98) 0%,
+      rgba(245, 249, 255, 0.94) 36%,
+      rgba(245, 249, 255, 0.7) 54%,
+      rgba(245, 249, 255, 0.08) 78%
+    ),
     url("./consul.png");
   background-position: center center;
   background-size: cover;
@@ -1326,8 +1334,8 @@ body::before {
 }
 
 .process-section .section-heading h2 {
-  font-size: clamp(2.4rem, 4vw, 4.2rem);
-  line-height: 0.96;
+  font-size: clamp(2.1rem, 3.4vw, 3.5rem);
+  line-height: 1.04;
   letter-spacing: -0.05em;
 }
 
@@ -1338,19 +1346,23 @@ body::before {
 }
 
 .process-section .process-grid {
-  max-width: min(100%, 880px);
-  border-radius: 32px;
+  max-width: min(100%, 680px);
+  border-radius: 24px;
   background: rgba(214, 223, 245, 0.62);
   box-shadow: 0 22px 48px rgba(62, 82, 132, 0.12);
 }
 
 .process-card.process-card-group {
-  border-radius: 32px;
+  border-radius: 24px;
   overflow: hidden;
 }
 
 .process-section .process-step-list {
-  background: rgba(214, 223, 245, 0.78);
+  background: rgba(214, 223, 245, 0.48);
+}
+
+.process-section .process-step-item {
+  padding: 18px 20px;
 }
 
 .process-section .process-step-item,
@@ -3174,30 +3186,32 @@ body::before {
 
   .process-split {
     grid-template-columns: 1fr;
-    min-height: auto;
+    min-height: 660px;
     width: calc(100% + (var(--page-gutter) * 2));
     margin-left: calc(var(--page-gutter) * -1);
     margin-right: calc(var(--page-gutter) * -1);
-    padding: 0 0 86px;
+    padding: 0;
     border-radius: 0;
   }
 
   .process-column {
-    width: auto;
+    grid-area: 1 / 1;
+    width: min(720px, 72vw);
     margin-left: 0;
-    padding: 52px var(--page-gutter) 0;
+    padding: 48px var(--page-gutter);
   }
 
   .process-figure {
-    position: relative;
-    min-height: 58svh;
+    grid-area: 1 / 1;
+    min-height: 660px;
     border-radius: 0;
     background-image:
       linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.18) 0%,
-        rgba(255, 255, 255, 0.08) 50%,
-        rgba(255, 255, 255, 0.02) 100%
+        90deg,
+        rgba(245, 249, 255, 0.98) 0%,
+        rgba(245, 249, 255, 0.92) 48%,
+        rgba(245, 249, 255, 0.46) 76%,
+        rgba(245, 249, 255, 0.12) 100%
       ),
       url("./consul.png");
   }
@@ -3371,21 +3385,26 @@ body::before {
   }
 
   .process-column {
-    padding: 34px var(--page-gutter-mobile) 0;
-    gap: 22px;
+    width: 100%;
+    padding: 38px 22px 42px;
+    gap: 18px;
+  }
+
+  .process-split {
+    min-height: 0;
   }
 
   .process-figure {
-    position: relative;
-    min-height: 42svh;
+    min-height: 0;
     background-image:
       linear-gradient(
         180deg,
-        rgba(255, 255, 255, 0.18) 0%,
-        rgba(255, 255, 255, 0.08) 50%,
-        rgba(255, 255, 255, 0.02) 100%
+        rgba(245, 249, 255, 0.96) 0%,
+        rgba(245, 249, 255, 0.9) 62%,
+        rgba(245, 249, 255, 0.68) 100%
       ),
       url("./consul.png");
+    background-position: 62% center;
   }
 
   .advisor-figure {
