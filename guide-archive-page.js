@@ -1,5 +1,6 @@
 const guides = window.guideLibrary || [];
 const guideMonths = document.querySelector("#topic-guide-months");
+const mobileGuideSelect = document.querySelector("#topic-guide-mobile-select");
 
 let activeGuideId = guides[0]?.id;
 
@@ -15,6 +16,10 @@ function renderGuide(guideId) {
   }
 
   activeGuideId = entry.id;
+
+  if (mobileGuideSelect) {
+    mobileGuideSelect.value = entry.id;
+  }
 
   document.querySelector("#topic-guide-category").textContent = entry.category;
   document.querySelector("#topic-guide-date").textContent = entry.dateLabel;
@@ -77,5 +82,21 @@ function renderGuideMonths() {
   });
 }
 
+function renderMobileGuideSelect() {
+  if (!mobileGuideSelect) {
+    return;
+  }
+
+  mobileGuideSelect.innerHTML = guides
+    .map((entry) => `<option value="${entry.id}">${entry.label}</option>`)
+    .join("");
+
+  mobileGuideSelect.value = activeGuideId;
+  mobileGuideSelect.addEventListener("change", () => {
+    renderGuide(mobileGuideSelect.value);
+  });
+}
+
 renderGuideMonths();
+renderMobileGuideSelect();
 renderGuide(activeGuideId);
