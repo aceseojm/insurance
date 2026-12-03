@@ -2204,9 +2204,25 @@ body::before {
 }
 
 .advisor-page-hero .whitepaper-page-copy {
+  width: 100%;
   max-width: 780px;
+  align-content: center;
   gap: 16px;
   padding: 138px 0 72px;
+}
+
+.advisor-page-hero {
+  display: flex;
+  min-height: min(720px, 78svh);
+  background:
+    linear-gradient(
+      90deg,
+      rgba(238, 244, 255, 0.97) 0%,
+      rgba(238, 244, 255, 0.91) 34%,
+      rgba(238, 244, 255, 0.62) 55%,
+      rgba(238, 244, 255, 0.1) 78%
+    ),
+    url("./Books and white stems on credenza.png") center center / cover no-repeat;
 }
 
 .advisor-page-hero h1 {
@@ -3271,6 +3287,18 @@ body::before {
   .advisor-page-hero .whitepaper-page-copy {
     gap: 14px;
     padding: 108px 0 48px;
+  }
+
+  .advisor-page-hero {
+    min-height: 640px;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(238, 244, 255, 0.97) 0%,
+        rgba(238, 244, 255, 0.92) 58%,
+        rgba(238, 244, 255, 0.68) 100%
+      ),
+      url("./Books and white stems on credenza.png") 66% center / cover no-repeat;
   }
 
   .advisor-page-hero h1 {
