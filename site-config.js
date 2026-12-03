@@ -1,5 +1,5 @@
 window.INSURANCE_CONFIG = {
-  kakaoChatUrl: "",
+  kakaoChatUrl: "https://open.kakao.com/o/scATdMZi",
   siteBaseUrl: "https://kimwonja.com",
   sourcePageLabel: "insurance-landing",
   googleSheetWebhookUrl:
